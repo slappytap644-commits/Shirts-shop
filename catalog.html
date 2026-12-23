@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>Каталог — NOIR</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="catalog">
+
+    <header id="header" class="header"></header>
+
+    <main class="inner-page container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>/</span>
+            <span>Каталог</span>
+        </div>
+
+        <div class="page-heading">
+
+            <p class="eyebrow">NØIR / MEN'S COLLECTION</p>
+
+            <h1 id="catalogTitle">Каталог</h1>
+
+            <p id="productCount" aria-live="polite"></p>
+
+        </div>
+
+        <div class="catalog-toolbar">
+
+            <input type="search"
+                   id="catalogSearch"
+                   placeholder="Поиск по каталогу"
+                   aria-label="Поиск товаров"
+                   maxlength="100">
+
+            <button id="filterToggle"
+                    class="filter-toggle"
+                    type="button"
+                    aria-controls="filters"
+                    aria-expanded="false">
+                Фильтры +
+            </button>
+
+            <select id="sortSelect" aria-label="Сортировка">
+
+                <option value="default">По умолчанию</option>
+                <option value="popular">По популярности</option>
+                <option value="new">Сначала новинки</option>
+                <option value="low">Сначала дешевле</option>
+                <option value="high">Сначала дороже</option>
+
+            </select>
+
+        </div>
+
+        <div class="catalog-layout">
+
+            <!-- Боковая панель фильтров -->
+            <aside class="filters" id="filters">
+
+                <div class="filter-heading">
+
+                    <h2>Фильтры</h2>
+
+                    <button id="resetFilters" type="button">
+                        Сбросить
+                    </button>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <h3>Категория</h3>
+
+                    <div id="categoryFilters"></div>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <h3>Цена, ₸</h3>
+
+                    <div class="price-inputs">
+
+                        <input type="number"
+                               id="minPrice"
+                               min="0"
+                               placeholder="От"
+                               aria-label="Минимальная цена">
+
+                        <input type="number"
+                               id="maxPrice"
+                               min="0"
+                               placeholder="До"
+                               aria-label="Максимальная цена">
+
+                    </div>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <h3>Размер</h3>
+
+                    <div class="size-list" id="sizeFilters"></div>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <h3>Коллекция</h3>
+
+                    <select id="collectionFilter"
+                            aria-label="Коллекция">
+
+                        <option value="">Все коллекции</option>
+                        <option value="essentials">Essentials</option>
+                        <option value="midnight">Midnight Form</option>
+
+                    </select>
+
+                </div>
+
+                <label class="check-row">
+
+                    <input type="checkbox" id="favoritesOnly">
+
+                    Только избранные
+
+                </label>
+
+                <button id="showResults"
+                        class="btn btn-black show-results"
+                        type="button">
+                    Показать товары
+                </button>
+
+            </aside>
+
+            <section class="catalog-results"
+                     aria-label="Товары">
+
+                <div class="products-grid catalog-grid"
+                     id="catalogProducts">
+                </div>
+
+                <div class="empty-state"
+                     id="noProducts"
+                     hidden>
+
+                    <div class="empty-symbol">O</div>
+
+                    <h2>Товары не найдены</h2>
+
+                    <p>Попробуйте изменить параметры поиска.</p>
+
+                    <button type="button"
+                            class="btn btn-black"
+                            id="clearSearch">
+                        Сбросить фильтры
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer id="footer" class="footer"></footer>
+
+</body>
+</html>
